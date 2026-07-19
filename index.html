@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>안산시 인구 변화</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/chartjs/chart.umd.min.js"></script>
+  <script defer src="js/data-loader.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__inner">
+      <p class="hero__team"></p>
+      <h1>안산시 인구 변화</h1>
+      <p>인구 변화</p>
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="project-purpose" aria-labelledby="project-purpose-title">
+      <h2 id="project-purpose-title">우리가 해결하려는 문제</h2>
+      <p>안산시 인구가 언제 늘고 줄었는지, 전입과 전출 중 무엇이 더 큰 영향을 줬는지, 신도시 개발기와 최근을 비교해서 한눈에 보여줍니다.</p>
+      <p><strong>데이터 활용:</strong> 1995~2025년 안산시 시점별 총전입·총전출·순이동 통계(data/data.csv)를 사용합니다.</p>
+    </section>
+    <div id="app-error" class="app-error" role="alert" hidden></div>
+    <section class="component-grid" aria-label="공공데이터 결과">
+      <article class="component component--line" id="component-line-01" data-instance-code="LINE-01">
+        <header class="component__header">
+          <span class="component__code">LINE-01</span>
+          <h2>시간에 따른 전입 변화</h2>
+        </header>
+        <p class="component__description">월별, 연도별처럼 순서가 있는 시간 자료의 추세를 확인합니다.</p>
+        <div class="component__content" id="content-line-01" aria-live="polite"></div>
+        <p class="component__message" id="message-line-01"></p>
+      </article>
+      <article class="component component--rank" id="component-rank-01" data-instance-code="RANK-01">
+        <header class="component__header">
+          <span class="component__code">RANK-01</span>
+          <h2>연도별 순이동 순위</h2>
+        </header>
+        <p class="component__description">해마다 인구가 얼마나 늘고 줄었는지 순위로 확인합니다.</p>
+        <div class="component__content" id="content-rank-01" aria-live="polite"></div>
+        <p class="component__message" id="message-rank-01"></p>
+      </article>
+      <article class="component component--cmp-bar" id="component-cmp-bar-01" data-instance-code="CMP-BAR-01">
+        <header class="component__header">
+          <span class="component__code">CMP-BAR-01</span>
+          <h2>연도별 전입·전출 비교</h2>
+        </header>
+        <p class="component__description">매년 전입과 전출 중 어느 쪽이 더 컸는지 막대로 비교합니다.</p>
+        <div class="component__content" id="content-cmp-bar-01" aria-live="polite"></div>
+        <p class="component__message" id="message-cmp-bar-01"></p>
+      </article>
+      <article class="component component--yearcmp" id="component-yearcmp-01" data-instance-code="YEARCMP-01">
+        <header class="component__header">
+          <span class="component__code">YEARCMP-01</span>
+          <h2>연도 비교 도구</h2>
+        </header>
+        <p class="component__description">두 연도를 골라 순이동·전입·전출이 얼마나 달라졌는지 확인합니다.</p>
+        <div class="component__content" id="content-yearcmp-01" aria-live="polite"></div>
+        <p class="component__message" id="message-yearcmp-01"></p>
+      </article>
+    </section>
+  </main>
+  <footer>
+    <p>데이터 파일: <code>data/data.csv</code> · 이 프로젝트는 Live Server에서 실행하세요.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+/* 학생 프로젝트 기본 스타일: 자유롭게 색상과 배치를 바꿔도 됩니다. */
+:root {
+  color-scheme: light;
+  --background: #f3f6fb;
+  --surface: #ffffff;
+  --text: #172033;
+  --muted: #5d687a;
+  --primary: #3157d5;
+  --border: #dce3ef;
+  --danger: #a52222;
+  font-family: Pretendard, "Noto Sans KR", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--text); background: var(--background); line-height: 1.6; }
+.hero { padding: 3rem 1.25rem; color: #fff; background: linear-gradient(135deg, #213d9c, #3157d5); }
+.hero__inner, .page-shell { width: min(1120px, 100%); margin: 0 auto; }
+.hero__team { margin: 0 0 .5rem; font-weight: 700; opacity: .82; }
+.hero h1 { margin: 0; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.2; }
+.hero p:last-child { max-width: 760px; margin-bottom: 0; font-size: 1.1rem; }
+.page-shell { padding: 2rem 1.25rem 4rem; }
+.project-purpose, .component { border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: 0 10px 30px rgb(31 48 86 / 7%); }
+.project-purpose { padding: 1.5rem; margin-bottom: 1.5rem; }
+.project-purpose h2 { margin-top: 0; }
+.component-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.component { min-width: 0; padding: 1.25rem; }
+.component__header { display: flex; align-items: flex-start; gap: .75rem; }
+.component__header h2 { margin: 0; font-size: 1.25rem; }
+.component__code { flex: none; padding: .2rem .55rem; border-radius: 999px; color: var(--primary); background: #edf1ff; font: 700 .76rem/1.5 ui-monospace, monospace; }
+.component__description, .component__message { color: var(--muted); }
+.component__content { position: relative; min-height: 260px; }
+.component--card .component__content { display: flex; min-height: 150px; align-items: center; }
+.component--gauge .component__content { min-height: 250px; }
+.component--weight, .component--sim, .component--cmp-bar, .component--yearcmp { grid-column: 1 / -1; }
+.component--cmp-bar .component__content { min-height: 320px; }
+.component--map-a, .component--map-p { grid-column: 1 / -1; }
+.component--map-a .component__content, .component--map-p .component__content { min-height: 480px; }
+.map-canvas { width: 100%; height: 480px; border: 1px solid var(--border); border-radius: 12px; background: transparent; }
+.map-context-note { margin: .6rem 0 0; color: var(--muted); font-size: .86rem; }
+.map-tile-notice { margin: .6rem 0 0; padding: .55rem .75rem; border-radius: 8px; color: #5c4300; background: #fff8df; font-size: .86rem; }
+.leaflet-popup-content { max-width: min(260px, 65vw); overflow-wrap: anywhere; }
+.map-legend { padding: .65rem .75rem; border-radius: 8px; background: rgb(255 255 255 / 92%); box-shadow: 0 2px 12px rgb(20 35 70 / 18%); font-size: .78rem; }
+.map-legend__row { display: flex; align-items: center; gap: .4rem; }
+.map-legend__swatch { width: .9rem; height: .9rem; border: 1px solid rgb(0 0 0 / 18%); }
+.metric { font-size: clamp(2rem, 7vw, 3.5rem); font-weight: 800; color: var(--primary); }
+.gauge { width: min(100%, 420px); margin-inline: auto; text-align: center; overflow: hidden; }
+.gauge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gauge__track, .gauge__progress { fill: none; stroke-width: 14; stroke-linecap: round; }
+.gauge__track { stroke: #dce2eb; }
+.gauge__progress { stroke: var(--primary); }
+.gauge__target { stroke: var(--text); stroke-width: 3; }
+.gauge__label { margin: -.15rem 0 0; color: var(--muted); overflow-wrap: anywhere; }
+.gauge__value { display: block; margin-top: .2rem; color: var(--primary); font-size: clamp(1.8rem, 8vw, 3rem); overflow-wrap: anywhere; }
+.gauge__bounds { display: flex; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .88rem; }
+.gauge__target-text, .gauge__warning { margin: .55rem 0 0; overflow-wrap: anywhere; }
+.gauge__warning { color: var(--danger); font-weight: 700; }
+.rank-list { margin: 0; padding: 0; list-style: none; }
+.rank-list li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .75rem; padding: .7rem 0; border-bottom: 1px solid var(--border); }
+.rank-number { font-weight: 800; color: var(--primary); }
+.weight { display: grid; grid-template-columns: minmax(220px, .7fr) minmax(0, 1.7fr); gap: 1.25rem; }
+.weight h3 { margin-top: 0; }
+.weight__controls { display: grid; align-content: start; gap: 1rem; }
+.weight__control { display: grid; grid-template-columns: minmax(0, 1fr) 6rem; gap: .45rem .75rem; padding: .85rem; border: 1px solid var(--border); border-radius: 12px; }
+.weight__control label, .weight__control output { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.weight__control input { min-width: 0; }
+.weight__table-wrap { max-width: 100%; overflow-x: auto; }
+.weight table { width: 100%; border-collapse: collapse; white-space: nowrap; }
+.weight th, .weight td { padding: .65rem; border-bottom: 1px solid var(--border); text-align: left; }
+.sim { display: grid; grid-template-columns: minmax(240px, .85fr) minmax(0, 1.4fr); gap: 1.25rem; }
+.sim h3 { margin-top: 0; }
+.sim__controls { display: grid; align-content: start; gap: .85rem; }
+.sim__order { margin: 0; color: var(--muted); }
+.sim__variable { min-width: 0; padding: .85rem; border: 1px solid var(--border); border-radius: 12px; }
+.sim__variable legend { padding-inline: .35rem; font-weight: 800; overflow-wrap: anywhere; }
+.sim__input-grid { display: grid; grid-template-columns: minmax(0, 1fr) 7rem; gap: .5rem; align-items: center; }
+.sim__input-grid label, .sim__input-grid output { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.sim__input-grid input { min-width: 0; max-width: 100%; }
+.sim__results { min-width: 0; }
+.sim__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.sim__card { min-width: 0; padding: .9rem; border: 1px solid var(--border); border-radius: 12px; }
+.sim__card span { display: block; color: var(--muted); }
+.sim__card strong { display: block; overflow-wrap: anywhere; font-size: clamp(1.25rem, 4vw, 2rem); }
+.sim__comparison { display: grid; gap: .65rem; margin-top: 1rem; }
+.sim__bar-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: .65rem; align-items: center; }
+.sim__bar-track { position: relative; min-width: 0; height: 1rem; overflow: hidden; border-radius: 999px; background: #e8edf6; }
+.sim__bar { position: absolute; inset-block: 0; min-width: 2px; border-radius: inherit; background: var(--primary); }
+.sim__bar--negative { background: var(--danger); }
+.sim__zero-line { position: absolute; inset-block: 0; z-index: 2; width: 2px; background: #4b5563; transform: translateX(-1px); }
+.sim__warning { color: var(--danger); font-weight: 700; overflow-wrap: anywhere; }
+.yearcmp { display: grid; grid-template-columns: minmax(220px, .6fr) minmax(0, 1.4fr); gap: 1.25rem; }
+.yearcmp__controls { display: grid; align-content: start; gap: .85rem; }
+.yearcmp__field { display: grid; gap: .35rem; }
+.yearcmp__field select { padding: .5rem; border: 1px solid var(--border); border-radius: 8px; font: inherit; }
+.yearcmp__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.yearcmp__card { min-width: 0; padding: .9rem; border: 1px solid var(--border); border-radius: 12px; }
+.yearcmp__card span { display: block; color: var(--muted); }
+.yearcmp__card strong { display: block; overflow-wrap: anywhere; font-size: clamp(1.1rem, 3.4vw, 1.6rem); }
+.yearcmp__summary { margin-top: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.app-error, .component-error, .component-plan { padding: 1rem; border-radius: 12px; }
+.app-error, .component-error { color: var(--danger); background: #fff0f0; }
+.component-plan { color: #5c4300; background: #fff8df; }
+canvas { max-width: 100%; }
+footer { padding: 1.5rem; text-align: center; color: var(--muted); }
+code { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  .hero { padding-block: 2.25rem; }
+  .component-grid { grid-template-columns: 1fr; }
+  .component__header { flex-direction: column; }
+  .gauge { width: min(100%, 320px); }
+  .gauge__bounds { font-size: .8rem; }
+  .weight { grid-template-columns: 1fr; }
+  .weight__control { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+  .sim { grid-template-columns: 1fr; }
+  .sim__input-grid { grid-template-columns: minmax(0, 1fr) 5.5rem; }
+  .sim__cards { grid-template-columns: 1fr; }
+  .yearcmp { grid-template-columns: 1fr; }
+  .yearcmp__cards { grid-template-columns: 1fr; }
+  .component--map-a .component__content, .component--map-p .component__content, .map-canvas { min-height: 380px; height: 380px; }
+}
